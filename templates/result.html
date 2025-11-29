@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Car Recommendation Result</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(to right, #141e30, #243b55);
+            color: white;
+        }
+        .box {
+            background: white;
+            color: black;
+            width: 450px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0px 0px 25px rgba(255,255,255,0.2);
+        }
+        h1 {
+            color: #ffd700;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            background: #f0f0f0;
+            padding: 10px;
+            margin: 6px;
+            border-radius: 6px;
+        }
+        a {
+            color: white;
+            margin-top: 20px;
+            display: inline-block;
+            text-decoration: none;
+            padding: 10px 20px;
+            background: #1e3c72;
+            border-radius: 8px;
+        }
+        a:hover {
+            background: #16335c;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🚗 Your Car Recommendation</h1>
+
+<div class="box">
+    {% if best %}
+        <h2>Best Car for You: <b>{{ best }}</b></h2>
+
+        <h3>All Options Ranked:</h3>
+        <ul>
+            {% for car, score in all %}
+                <li>{{ car }} — Score: {{ score }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <h2>No cars found within your budget 😢</h2>
+    {% endif %}
+</div>
+
+<br>
+<a href="/">🔙 Back to Home</a>
+
+</body>
+</html>
